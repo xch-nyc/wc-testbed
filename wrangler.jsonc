@@ -1,0 +1,14 @@
+{
+  // Static site on Cloudflare Workers (static assets only, no Worker script).
+  // Served at https://wc-testbed.xch.nyc; that origin must be on the Reown project's allowlist.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wc-testbed",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+  },
+  "routes": [{ "pattern": "wc-testbed.xch.nyc", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+}
