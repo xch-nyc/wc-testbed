@@ -21,8 +21,8 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@walletconnect/core": "^2.26.1",
-    "@walletconnect/sign-client": "^2.26.1",
+    "@walletconnect/core": "^2.26.2",
+    "@walletconnect/sign-client": "^2.26.2",
     "@walletconnect/types": "^2.26.1",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
