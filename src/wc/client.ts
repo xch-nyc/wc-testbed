@@ -46,9 +46,7 @@ export function onRelayFatal(cb: (e: WcError) => void): () => void {
 export function getSignClient(): Promise<SignClient> {
   const { projectId, relayUrl } = getConfig();
   if (!projectId) {
-    return Promise.reject(
-      new WcError('No Reown project id: set VITE_WC_PROJECT_ID, or enter one in Settings.'),
-    );
+    return Promise.reject(new WcError('No Reown key: enter one under Connect a wallet.'));
   }
   clientPromise ??= Promise.all([import('@walletconnect/core'), import('@walletconnect/sign-client')])
     .then(([{ Core }, mod]) => {

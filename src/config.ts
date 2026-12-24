@@ -1,5 +1,5 @@
-// Build-time configuration (VITE_* variables, see .env.example), overridable per browser from the
-// Settings panel so a wallet developer can point a deployed testbed at their own Reown project.
+// Optional build-time defaults (VITE_* variables, see .env.example), plus each visitor's own Reown key
+// (entered under Connect a wallet) and relay override, kept in localStorage.
 
 const OVERRIDE_KEY = 'wc-testbed:config';
 export const DEFAULT_RELAY_URL = 'wss://relay.walletconnect.com';
@@ -37,10 +37,6 @@ function readOverride(): Partial<Config> {
 /** The configuration in effect: the per-browser override, else the build's. */
 export function getConfig(): Config {
   return { ...buildConfig(), ...readOverride() };
-}
-
-export function hasOverride(): boolean {
-  return Object.keys(readOverride()).length > 0;
 }
 
 /** Save a per-browser override. Empty fields fall back to the build's values. */

@@ -43,27 +43,24 @@ Prototype wallets can add their own method names under **Setup → Extra methods
 for good, edit `src/methods/sage.ts` or `src/methods/reference.ts` (and the Sage list in
 `src/methods/methods.test.ts`, which pins coverage to Sage's command list).
 
-## Reown project id
+## Reown key
 
-WalletConnect needs a project id from [Reown](https://dashboard.reown.com), the company formerly called
-WalletConnect:
+WalletConnect needs a Reown project id ("Reown key"). Reown is the company formerly called WalletConnect, and
+the testbed has no affiliation with it. Each visitor brings their own key:
+**Connect a wallet** asks for one on the page and keeps it in that browser's `localStorage`. With your own key
+you can test your own account and watch the configuration in Reown's dashboard. To get one:
 
 1. Create a project at https://dashboard.reown.com (type: _App_ / dApp).
-2. Under the project's **Domain** settings, add the allowed origins:
-   - `https://wc-testbed.xch.nyc`
-   - `http://localhost:5173` and `http://localhost:4173` if you want local dev and preview to work with the same
-     project. Reown may allow localhost by default; if pairing fails with "origin not allowed", add it.
-3. Give the project id to the build as `VITE_WC_PROJECT_ID`:
-   - Locally: `cp .env.example .env.local` and fill it in.
-   - In CI: set the repository **variable** `VITE_WC_PROJECT_ID` (Settings → Secrets and variables → Actions →
-     Variables). It isn't a secret: it ships in the page.
+2. Add the origin you open the testbed from to the project's allowed domains, e.g. `https://wc-testbed.xch.nyc`
+   (or `http://localhost:5173` for local dev).
+3. Paste the project id into **Connect a wallet**. **Change** next to the key swaps it later.
 
-If the origin isn't allowed, the relay refuses the connection and the page says so, naming the origin and
-project to fix.
+If the origin isn't allowed, the relay refuses the connection and the page says so, naming the origin and key
+to fix.
 
-Anyone can also point a page at a different project for their own browser under **Setup → Reown project**.
-This is handy for wallet developers testing against their own Reown project, or when running from another
-origin. The override lives in `localStorage`.
+A site-wide default key is optional: build with `VITE_WC_PROJECT_ID` (locally in `.env.local`, in CI as the
+repository variable `VITE_WC_PROJECT_ID`). Visitors then start with that key and can still use their own. That
+default project's allowed domains must include `https://wc-testbed.xch.nyc`.
 
 ## Develop
 
@@ -71,7 +68,7 @@ Requires Node 22 (see `.nvmrc`).
 
 ```sh
 npm ci
-cp .env.example .env.local   # set VITE_WC_PROJECT_ID
+cp .env.example .env.local   # optional: a default VITE_WC_PROJECT_ID
 npm run dev                  # http://localhost:5173
 ```
 
@@ -101,7 +98,7 @@ Wrangler. To turn it on, add to the repository:
 | -------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Secret   | `CLOUDFLARE_API_TOKEN`  | A Cloudflare API token with _Account → Workers Scripts: Edit_, plus _Zone → Workers Routes: Edit_ and _Zone → DNS: Edit_ on `xch.nyc` (for the custom domain) |
 | Variable | `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account id                                                                                                                                     |
-| Variable | `VITE_WC_PROJECT_ID`    | The Reown project id                                                                                                                                          |
+| Variable | `VITE_WC_PROJECT_ID`    | Optional default Reown key; without it visitors enter their own                                                                                               |
 
 Until the token is set, the deploy step is skipped with a notice, and the workflow stays green.
 
@@ -109,7 +106,7 @@ Until the token is set, the deploy step is skipped with a notice, and the workfl
 
 ```sh
 npx wrangler login
-VITE_WC_PROJECT_ID=... npm run deploy   # build + wrangler deploy
+npm run deploy   # build + wrangler deploy (VITE_WC_PROJECT_ID=... for a default key)
 ```
 
 The first deploy creates the Worker `wc-testbed` and attaches `wc-testbed.xch.nyc` as a custom domain. That

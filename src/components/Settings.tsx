@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { buildConfig, getConfig, hasOverride, saveOverride } from '../config';
+import { buildConfig, getConfig, saveOverride } from '../config';
 import { PROFILES } from '../methods';
 import type { Testbed } from '../useTestbed';
 import type { ProposalMode } from '../wc/client';
@@ -25,7 +25,6 @@ const MODES: { id: ProposalMode; label: string; help: string }[] = [
 export function Settings({ tb }: { tb: Testbed }) {
   const cfg = getConfig();
   const build = buildConfig();
-  const [projectId, setProjectId] = useState(hasOverride() ? cfg.projectId : '');
   const [relayUrl, setRelayUrl] = useState(cfg.relayUrl === build.relayUrl ? '' : cfg.relayUrl);
   const { settings, setSettings, profile } = tb;
   const mode = MODES.find((m) => m.id === settings.mode);
@@ -95,53 +94,27 @@ export function Settings({ tb }: { tb: Testbed }) {
         </label>
       </div>
       <details>
-        <summary>Reown project ({cfg.projectId ? `${cfg.projectId.slice(0, 8)}…` : 'not set'})</summary>
+        <summary>Relay</summary>
         <p className="muted">
-          The build’s project id is {build.projectId ? <code>{build.projectId}</code> : 'not set'}. Override
-          it here to use your own Reown project (its allowed domains must include{' '}
-          <code>{window.location.origin}</code>). Saving reloads the page.
+          WalletConnect relay to use. Leave empty for <code>{build.relayUrl}</code>. Saving reloads the page.
         </p>
-        <div className="grid2">
-          <label>
-            Project id override
-            <input
-              value={projectId}
-              placeholder={build.projectId || 'Reown project id'}
-              onChange={(e) => {
-                setProjectId(e.target.value);
-              }}
-            />
-          </label>
-          <label>
-            Relay URL override
-            <input
-              value={relayUrl}
-              placeholder={build.relayUrl}
-              onChange={(e) => {
-                setRelayUrl(e.target.value);
-              }}
-            />
-          </label>
-        </div>
         <div className="row">
+          <input
+            aria-label="Relay URL override"
+            value={relayUrl}
+            placeholder={build.relayUrl}
+            onChange={(e) => {
+              setRelayUrl(e.target.value);
+            }}
+          />
           <button
             type="button"
             onClick={() => {
-              saveOverride({ projectId, relayUrl });
+              saveOverride({ projectId: cfg.projectId === build.projectId ? '' : cfg.projectId, relayUrl });
               window.location.reload();
             }}
           >
             Save and reload
-          </button>
-          <button
-            type="button"
-            className="secondary"
-            onClick={() => {
-              saveOverride({});
-              window.location.reload();
-            }}
-          >
-            Use build defaults
           </button>
         </div>
       </details>
