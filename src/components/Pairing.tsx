@@ -4,6 +4,7 @@ import { sageLink } from '../lib/deeplink';
 import type { Testbed } from '../useTestbed';
 import { CopyButton } from './CopyButton';
 import { Qr } from './Qr';
+import { ReownKeyForm, ReownKeyStatus } from './ReownKey';
 
 function Elapsed({ since }: { since: number }) {
   const [now, setNow] = useState(() => Date.now());
@@ -24,16 +25,14 @@ export function Pairing({ tb }: { tb: Testbed }) {
     return (
       <section className="panel">
         <h2>Connect a wallet</h2>
-        <p className="warn">
-          No Reown project id. Build with <code>VITE_WC_PROJECT_ID</code>, or set one under Setup → Reown
-          project.
-        </p>
+        <ReownKeyForm />
       </section>
     );
   }
   return (
     <section className="panel">
       <h2>Connect a wallet</h2>
+      <ReownKeyStatus />
       {tb.relayError ? <p className="error">{tb.relayError}</p> : null}
       <p className="muted">
         Proposes {proposed.length} methods on <code>{settings.chainId}</code> ({settings.mode}).

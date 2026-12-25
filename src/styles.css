@@ -548,3 +548,19 @@ details summary {
   min-width: 0;
   width: 100%;
 }
+
+.reown-key p {
+  margin: 6px 0;
+}
+
+.reown-key input {
+  flex: 1;
+  min-width: 200px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+button.link.inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: inherit;
+}

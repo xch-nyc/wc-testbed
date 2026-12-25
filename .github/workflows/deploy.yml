@@ -5,7 +5,7 @@ name: Deploy
 #   - secret   CLOUDFLARE_API_TOKEN   an API token with "Workers Scripts: Edit" (and "Zone: Workers
 #                                     Routes: Edit" + "DNS: Edit" on xch.nyc for the custom domain)
 #   - variable CLOUDFLARE_ACCOUNT_ID
-#   - variable VITE_WC_PROJECT_ID     the Reown project id
+#   - variable VITE_WC_PROJECT_ID     optional default Reown key (visitors can enter their own)
 # Without the token the deploy step is skipped with a notice, so the workflow stays green.
 
 on:
@@ -40,7 +40,7 @@ jobs:
       - name: Build
         run: |
           if [ -z "$VITE_WC_PROJECT_ID" ]; then
-            echo "::warning::VITE_WC_PROJECT_ID is not set: the site will ask each visitor for a project id."
+            echo "::notice::No default Reown key (VITE_WC_PROJECT_ID): visitors enter their own."
           fi
           npm run build
       - name: Deploy to Cloudflare
